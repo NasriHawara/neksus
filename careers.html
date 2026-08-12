@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Careers | NeksusTeam - Premium Digital Agency</title>
+    <meta name="description" content="Join NeksusTeam, a growing digital agency in Lebanon specializing in development, marketing, and design. See what we look for and stay in the loop for future openings.">
+    <link rel="canonical" href="https://neksusteam.com/careers.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="NeksusTeam">
+    <meta name="keywords" content="NeksusTeam careers, jobs, digital agency Lebanon, work with us">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="imgs/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#983e97">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Careers | NeksusTeam">
+    <meta property="og:description" content="Join NeksusTeam, a growing digital agency in Lebanon specializing in development, marketing, and design.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neksusteam.com/careers.html">
+    <meta property="og:image" content="https://neksusteam.com/social-preview.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="script.js"></script>
+
+    <style>
+        /* ── Careers: Status panel ── */
+        .careers-status-section {
+            padding: var(--space-md) 0 var(--space-2xl);
+        }
+
+        .careers-status {
+            position: relative;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-lg);
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .careers-status::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-mesh);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .status-orbit {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .orbit-ring {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(152, 62, 151, 0.35);
+            border-radius: 50%;
+            animation: orbitPulse 3s ease-out infinite;
+        }
+
+        .orbit-ring.ring-2 {
+            animation-delay: 1s;
+        }
+
+        .orbit-ring.ring-3 {
+            animation-delay: 2s;
+        }
+
+        @keyframes orbitPulse {
+            0% {
+                transform: scale(0.55);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .status-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: #fff;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .orbit-chip {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            animation: chipFloat 4s ease-in-out infinite;
+        }
+
+        .orbit-chip.chip-dev {
+            top: -6px;
+            left: 8px;
+            animation-delay: 0s;
+        }
+
+        .orbit-chip.chip-marketing {
+            top: 20px;
+            right: -14px;
+            animation-delay: 0.6s;
+        }
+
+        .orbit-chip.chip-design {
+            bottom: -10px;
+            left: 32px;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes chipFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .status-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            background: rgba(152, 62, 151, 0.1);
+            border: 1px solid rgba(152, 62, 151, 0.3);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: var(--primary-light);
+            margin-bottom: var(--space-md);
+        }
+
+        .status-pill .badge-dot {
+            background: var(--primary-light);
+        }
+
+        .careers-status h1 {
+            position: relative;
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4.5vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+        }
+
+        .careers-status p {
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .careers-status-cta {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .careers-departments {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: var(--space-lg);
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dept-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .dept-chip i {
+            color: var(--primary-light);
+        }
+
+        /* ── Values grid (reusing included-card pattern) ── */
+        .values-section {
+            padding: 0 0 var(--space-2xl);
+        }
+
+        /* ── Stats strip ── */
+        .careers-stats-section {
+            padding: 0 0 var(--space-2xl);
+        }
+
+        .careers-stats {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        /* ── Final CTA banner ── */
+        .careers-banner {
+            position: relative;
+            padding: var(--space-xl) var(--space-lg);
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .careers-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.15), transparent 55%);
+            pointer-events: none;
+        }
+
+        .careers-banner h2 {
+            position: relative;
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .careers-banner p {
+            position: relative;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 500px;
+            margin: 0 auto var(--space-md);
+        }
+
+        .careers-banner-social {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .careers-banner-social a {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all var(--transition-base);
+        }
+
+        .careers-banner-social a:hover {
+            background: #fff;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 640px) {
+            .careers-status {
+                padding: var(--space-xl) var(--space-sm);
+            }
+
+            .status-orbit {
+                width: 150px;
+                height: 150px;
+            }
+
+            .status-core {
+                width: 70px;
+                height: 70px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" data-cursor></div>
+    <div class="cursor-follower" data-cursor-follower></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-circles">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                </div>
+                <h1 class="loading-title">NeksusTeam</h1>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text" id="loadingText">Initializing Experience...</p>
+        </div>
+        <div class="loading-particles" id="loadingParticles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration:none;">
+                    <span class="logo-gradient">Neksus</span><span class="logo-text">Team</span>
+                </a>
+            </div>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                        Services <i class="fas fa-chevron-down nav-dropdown-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="development.html" class="nav-dropdown-item">Development</a>
+                        <a href="marketing.html" class="nav-dropdown-item">Marketing</a>
+                        <a href="design.html" class="nav-dropdown-item">Design</a>
+                    </div>
+                </div>
+                <a href="index.html#process" class="nav-link">Process</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="index.html#faq" class="nav-link">FAQ</a>
+                <a href="blogs.html" class="nav-btn">Blogs</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="nav-progress" id="navProgress"></div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-bg"></div>
+        <div class="container page-hero-content">
+            <div class="hero-badge" data-scroll-reveal>
+                <span class="badge-dot"></span>
+                <span>Careers</span>
+            </div>
+            <h1 class="page-hero-title" data-scroll-reveal>Join The <span class="gradient-text">Team</span></h1>
+            <p class="page-hero-desc" data-scroll-reveal>We're a small, hands-on agency that builds, brands, and boosts businesses worldwide. Here's where we'll post it when we're ready to grow the team.</p>
+        </div>
+    </section>
+
+    <!-- Status Panel -->
+    <section class="careers-status-section">
+        <div class="container">
+            <div class="careers-status" data-scroll-reveal>
+                <div class="status-orbit">
+                    <div class="orbit-ring ring-1"></div>
+                    <div class="orbit-ring ring-2"></div>
+                    <div class="orbit-ring ring-3"></div>
+                    <div class="orbit-chip chip-dev"><i class="fas fa-code" aria-hidden="true"></i></div>
+                    <div class="orbit-chip chip-marketing"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
+                    <div class="orbit-chip chip-design"><i class="fas fa-palette" aria-hidden="true"></i></div>
+                    <div class="status-core">
+                        <i class="fas fa-briefcase" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <span class="status-pill">
+                    <span class="badge-dot"></span>
+                    <span>No Open Positions Right Now</span>
+                </span>
+
+                <h1>We're Fully Staffed — For The Moment</h1>
+                <p>Every seat on the team is filled and busy shipping work for our clients. We're growing steadily though, and when a spot opens up, this page will be the first to know before anywhere else.</p>
+
+                <div class="careers-status-cta">
+                    <a href="mailto:info@neksusteam.com?subject=Future%20Opportunity%20at%20NeksusTeam" class="btn btn-primary" data-magnetic>
+                        <span>Send Us Your CV Anyway</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                    <a href="https://instagram.com/neksusteam.lb" target="_blank" class="btn btn-secondary" data-magnetic>
+                        <span>Follow For Updates</span>
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+                <div class="careers-departments">
+                    <span class="dept-chip"><i class="fas fa-code" aria-hidden="true"></i> Development</span>
+                    <span class="dept-chip"><i class="fas fa-bullhorn" aria-hidden="true"></i> Marketing</span>
+                    <span class="dept-chip"><i class="fas fa-palette" aria-hidden="true"></i> Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Look For -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">Our Standards</span>
+                <h2 class="section-title">What We Look For</h2>
+                <p class="section-description">The traits we hire for, whenever we're hiring.</p>
+            </div>
+
+            <div class="included-grid" data-scroll-reveal>
+                <div class="included-card">
+                    <div class="card-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
+                    <h3>Craftsmanship</h3>
+                    <p>Work that looks and feels considered — no shortcuts on the details clients notice, and the ones they don't.</p>
+                </div>
+
+                <div class="included-card">
+                    <div class="card-icon"><i class="fas fa-seedling" aria-hidden="true"></i></div>
+                    <h3>Curiosity</h3>
+                    <p>Genuine interest in new tools, trends, and techniques — someone who's always a little ahead of the curve.</p>
+                </div>
+
+                <div class="included-card">
+                    <div class="card-icon"><i class="fas fa-flag" aria-hidden="true"></i></div>
+                    <h3>Ownership</h3>
+                    <p>Treats client work like it's their own business on the line, from first draft to final delivery.</p>
+                </div>
+
+                <div class="included-card">
+                    <div class="card-icon"><i class="fas fa-people-group" aria-hidden="true"></i></div>
+                    <h3>Collaboration</h3>
+                    <p>Comfortable working across development, marketing, and design — we're a small team that leans on each other.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- By The Numbers -->
+    <section class="careers-stats-section">
+        <div class="container">
+            <div class="careers-stats" data-scroll-reveal>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">40</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Projects Shipped</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Team Members</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98</span><span class="stat-plus">%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2022</span>
+                        <span class="stat-label">Founded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stay In The Loop Banner -->
+    <section class="values-section">
+        <div class="container">
+            <div class="careers-banner" data-scroll-reveal>
+                <h2>Want To Be First In Line?</h2>
+                <p>Follow along on social, or drop us your CV directly — we keep every submission on file for when a role opens up.</p>
+                <div class="careers-banner-social">
+                    <a href="mailto:info@neksusteam.com" aria-label="Email us" data-magnetic>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://instagram.com/neksusteam.lb" target="_blank" aria-label="Instagram" data-magnetic>
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://facebook.com/neksusteam.lb" target="_blank" aria-label="Facebook" data-magnetic>
+                        <i class="fab fa-facebook" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://linkedin.com/company/neksusteam" target="_blank" aria-label="LinkedIn" data-magnetic>
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="gradient-text">Neksus</span>Team</h3>
+                    <p>BUILD. BRAND. BOOST.</p>
+                    <div class="footer-contact">
+                        <a href="mailto:info@neksusteam.com" data-magnetic>
+                            <i class="fas fa-envelope"></i> info@neksusteam.com
+                        </a>
+                        <a href="tel:+96179376261" data-magnetic>
+                            <i class="fas fa-phone"></i> +961 79 376 261
+                        </a>
+                        <span>
+                            <i class="fas fa-location-dot"></i> Lebanon — working with clients worldwide
+                        </span>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/neksusteam" target="_blank" data-magnetic>
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://wa.me/96179376261" target="_blank" class="social-link" data-magnetic>
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <a href="development.html">Development</a>
+                        <a href="marketing.html">Marketing</a>
+                        <a href="design.html">Design</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="index.html#about">About</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="index.html#contact">Contact</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="blogs.html">Blog</a>
+                        <a href="careers.html">Careers</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <button type="button" data-modal-open="privacyModal">Privacy Policy</button>
+                    <button type="button" data-modal-open="termsModal">Terms & Conditions</button>
+                </div>
+                <p>&copy; 2026 NeksusTeam. All rights reserved.</p>
+                <p>Crafted with 🤍 for digital excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Privacy Policy Modal -->
+    <div class="legal-modal-overlay" id="privacyModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="privacyModalTitle">Privacy Policy</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Information We Collect</h3>
+                <p>When you contact us through our website, we may collect your name, email address, phone number, and any details you share about your project. We do not collect payment information through this site.</p>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information you provide to respond to inquiries, prepare proposals, and deliver the services you request. We do not sell or rent your personal information to third parties.</p>
+
+                <h3>3. Cookies</h3>
+                <p>Our website may use basic cookies to understand how visitors use the site and to improve performance. You can disable cookies through your browser settings at any time.</p>
+
+                <h3>4. Third-Party Services</h3>
+                <p>We may use third-party tools (such as analytics or hosting providers) to operate our website. These providers only access information necessary to perform their services.</p>
+
+                <h3>5. Data Retention</h3>
+                <p>We retain personal information only as long as necessary to fulfill the purpose it was collected for, or as required by law.</p>
+
+                <h3>6. Your Rights</h3>
+                <ul>
+                    <li>Request access to the personal data we hold about you</li>
+                    <li>Request correction or deletion of your data</li>
+                    <li>Withdraw consent for future communication at any time</li>
+                </ul>
+
+                <h3>7. Contact Us</h3>
+                <p>For any questions about this Privacy Policy or your data, reach out to us at <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="legal-modal-overlay" id="termsModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="termsModalTitle">Terms & Conditions</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Overview</h3>
+                <p>These Terms & Conditions govern your use of the NeksusTeam website and any services you engage us for. By contacting us or engaging our services, you agree to these terms.</p>
+
+                <h3>2. Services</h3>
+                <p>NeksusTeam provides web development, marketing, and design services. Scope, deliverables, and pricing for any project are agreed upon separately in a proposal or contract before work begins.</p>
+
+                <h3>3. Payment Terms</h3>
+                <p>Payment schedules are outlined per project in your proposal. Unless otherwise agreed, work will not begin or be delivered without an agreed deposit or payment plan.</p>
+
+                <h3>4. Intellectual Property</h3>
+                <p>Upon full payment, ownership of final deliverables transfers to the client, unless otherwise stated in the project agreement. NeksusTeam retains the right to showcase completed work in its portfolio unless the client requests otherwise in writing.</p>
+
+                <h3>5. Revisions</h3>
+                <p>The number of included revisions will be defined per project. Additional revisions beyond the agreed scope may incur extra costs.</p>
+
+                <h3>6. Limitation of Liability</h3>
+                <p>NeksusTeam is not liable for indirect, incidental, or consequential damages arising from the use of delivered work, to the fullest extent permitted by law.</p>
+
+                <h3>7. Governing Law</h3>
+                <p>These terms are governed by the laws of Lebanon, without regard to conflict of law principles.</p>
+
+                <h3>8. Changes to These Terms</h3>
+                <p>We may update these Terms & Conditions from time to time. Continued use of our services after changes constitutes acceptance of the updated terms.</p>
+
+                <h3>9. Contact Us</h3>
+                <p>Questions about these terms can be sent to <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

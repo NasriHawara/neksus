@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Development Services | NeksusTeam - Premium Digital Agency</title>
+    <meta name="description" content="Custom web applications, e-commerce, and API solutions built for scale. See what's included in NeksusTeam's development services and get a quote.">
+    <link rel="canonical" href="https://neksusteam.com/development.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="NeksusTeam">
+    <meta name="keywords" content="web development, e-commerce, API integration, cloud solutions, NeksusTeam">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="imgs/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#983e97">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Development Services | NeksusTeam">
+    <meta property="og:description" content="Custom web applications, e-commerce, and API solutions built for scale. See what's included in NeksusTeam's development services and get a quote.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neksusteam.com/development.html">
+    <meta property="og:image" content="https://neksusteam.com/social-preview.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" data-cursor></div>
+    <div class="cursor-follower" data-cursor-follower></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-circles">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                </div>
+                <h1 class="loading-title">NeksusTeam</h1>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text" id="loadingText">Initializing Experience...</p>
+        </div>
+        <div class="loading-particles" id="loadingParticles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration:none;">
+                    <span class="logo-gradient">Neksus</span><span class="logo-text">Team</span>
+                </a>
+            </div>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-link nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                        Services <i class="fas fa-chevron-down nav-dropdown-icon" aria-hidden="true"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="development.html" class="nav-dropdown-item">Development</a>
+                        <a href="marketing.html" class="nav-dropdown-item">Marketing</a>
+                        <a href="design.html" class="nav-dropdown-item">Design</a>
+                    </div>
+                </div>
+                <a href="index.html#process" class="nav-link">Process</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="index.html#testimonials" class="nav-link">Testimonials</a>
+                <a href="index.html#faq" class="nav-link">FAQ</a>
+                <a href="blogs.html" class="nav-btn">Blogs</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="nav-progress" id="navProgress"></div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-bg"></div>
+        <div class="container page-hero-content">
+            <div class="hero-badge" data-scroll-reveal>
+                <span class="badge-dot"></span>
+                <span>Web & App Development</span>
+            </div>
+            <h1 class="page-hero-title" data-scroll-reveal>Development That <span class="gradient-text">Scales</span> With You</h1>
+            <p class="page-hero-desc" data-scroll-reveal>Custom-built web applications, e-commerce platforms, and integrations designed for performance, security, and long-term growth.</p>
+            <div class="page-hero-price" data-scroll-reveal>
+                Starting from <strong>$300</strong>
+            </div>
+            <div class="page-hero-cta" data-scroll-reveal>
+                <a href="index.html#contact" class="btn btn-primary" data-magnetic>
+                    <span>Start Your Project</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="projects.html" class="btn btn-secondary" data-magnetic>
+                    <span>See Our Work</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="included">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">What's Included</span>
+                <h2 class="section-title">Everything Under <span class="gradient-text">Development</span></h2>
+            </div>
+            <div class="included-grid">
+                <div class="included-card" data-scroll-reveal>
+                    <div class="card-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Applications</h3>
+                    <p>Fast, responsive web apps built with modern frameworks and clean, maintainable code.</p>
+                </div>
+                <div class="included-card" data-scroll-reveal>
+                    <div class="card-icon"><i class="fas fa-cart-shopping"></i></div>
+                    <h3>E-commerce Solutions</h3>
+                    <p>Full online stores with secure checkout, inventory, and payment integrations.</p>
+                </div>
+                <div class="included-card" data-scroll-reveal>
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>API & Cloud Integration</h3>
+                    <p>Connect your systems and scale confidently with cloud-hosted infrastructure.</p>
+                </div>
+                <div class="included-card" data-scroll-reveal>
+                    <div class="card-icon"><i class="fas fa-wrench"></i></div>
+                    <h3>Ongoing Maintenance</h3>
+                    <p>Bug fixes, updates, and monitoring so your platform keeps running smoothly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Tech -->
+    <section class="tools">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">Tools We Use</span>
+                <h2 class="section-title">Our <span class="gradient-text">Tech Stack</span></h2>
+            </div>
+            <div class="tools-showcase" data-scroll-reveal>
+                <span class="tool-chip">React</span>
+                <span class="tool-chip">Node.js</span>
+                <span class="tool-chip">Python</span>
+                <span class="tool-chip">WordPress</span>
+                <span class="tool-chip">TypeScript</span>
+                <span class="tool-chip">MongoDB</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="process">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">How We Work</span>
+                <h2 class="section-title">Our Approach To <span class="gradient-text">Development</span></h2>
+            </div>
+            <div class="process-track process-track--3col">
+                <div class="process-line"></div>
+                <div class="process-step" data-scroll-reveal>
+                    <div class="process-marker">
+                        <span class="process-index">01</span>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-icon"><i class="fas fa-magnifying-glass"></i></div>
+                        <h3>Discover</h3>
+                        <p>We map out your requirements, users, and technical constraints before writing code.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-scroll-reveal>
+                    <div class="process-marker">
+                        <span class="process-index">02</span>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-icon"><i class="fas fa-code"></i></div>
+                        <h3>Build</h3>
+                        <p>Clean, scalable development with regular check-ins so you always see progress.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-scroll-reveal>
+                    <div class="process-marker">
+                        <span class="process-index">03</span>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Launch</h3>
+                        <p>Thorough testing, deployment, and post-launch support to keep things running.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Work -->
+    <section class="projects">
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">Related Work</span>
+                <h2 class="section-title">Development <span class="gradient-text">Projects</span></h2>
+            </div>
+            <div class="related-work-grid">
+                <div class="project-card" data-scroll-reveal>
+                    <div class="project-image">
+                        <div class="project-browser-bar">
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                        </div>
+                        <div class="project-image-inner">
+                            <img src="imgs/plume1.png" alt="Plume Blanche Booking System" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-link" data-magnetic>
+                                    <i class="fas fa-external-link-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Development</span>
+                        <p class="project-description">A complete booking and management system developed for Plume Blanche, connecting client reservations with scheduling, services, technicians, and administrative management.</p>
+                    </div>
+                </div>
+                <div class="project-card" data-scroll-reveal>
+                    <div class="project-image">
+                        <div class="project-browser-bar">
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                        </div>
+                        <div class="project-image-inner">
+                            <img src="imgs/yas1.png" alt="Yasmina Abed El Masih Portfolio" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-link" data-magnetic>
+                                    <i class="fas fa-external-link-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Development</span>
+                        <p class="project-description">A personalized portfolio website developed to give graphic designer Yasmina Abed El Masih a distinctive platform to showcase her creative work and connect with potential clients.</p>
+                    </div>
+                </div>
+                <div class="project-card" data-scroll-reveal>
+                    <div class="project-image">
+                        <div class="project-browser-bar">
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                            <span class="project-browser-dot"></span>
+                        </div>
+                        <div class="project-image-inner">
+                            <img src="imgs/nat1.png" alt="Nathalie Abou Hamze Portfolio" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-link" data-magnetic>
+                                    <i class="fas fa-external-link-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Development</span>
+                        <p class="project-description">A personality-driven portfolio website created to showcase Nathalie Abou Hamze's achievements, vision, and work as a social media professional.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="price-banner" data-scroll-reveal>
+                <div class="price-banner-text">
+                    <h3>Ready to get started with Development?</h3>
+                    <p>Tell us about your project and we'll send a tailored quote.</p>
+                </div>
+                <div class="price-banner-value">$1,200</div>
+                <a href="index.html#contact" class="btn btn-primary" data-magnetic>
+                    <span>Get a Quote</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service FAQ -->
+    <section class="faq">
+        <div class="faq-bg">
+            <div class="faq-glow faq-glow-1"></div>
+            <div class="faq-glow faq-glow-2"></div>
+        </div>
+        <div class="container">
+            <div class="section-header" data-scroll-reveal>
+                <span class="section-tag">Questions</span>
+                <h2 class="section-title">Development <span class="gradient-text">FAQ</span></h2>
+            </div>
+            <div class="faq-list-simple">
+                    <div class="faq-item" data-scroll-reveal>
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-number">01</span>
+                            <span class="faq-question-text">What technologies do you build with?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>We primarily work with React, Node.js, and Python, along with WordPress for content-driven sites. We pick the stack that fits your project, not the other way around.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item" data-scroll-reveal>
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-number">02</span>
+                            <span class="faq-question-text">Do you build mobile apps too?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes, we build both responsive web applications and dedicated mobile experiences, depending on your audience and goals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item" data-scroll-reveal>
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-number">03</span>
+                            <span class="faq-question-text">Can you maintain a site I already have?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Absolutely. We regularly take over maintenance, fix bugs, and add new features to existing platforms, even ones we didn't originally build.</p>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-inner" data-scroll-reveal>
+                <h2>Let's Build Your <span class="gradient-text">Development</span> Project</h2>
+                <p>Share your goals and we'll get back to you with a tailored proposal, usually within 24-48 hours.</p>
+                <a href="index.html#contact" class="btn btn-primary" data-magnetic>
+                    <span>Start Your Project</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="gradient-text">Neksus</span>Team</h3>
+                    <p>BUILD. BRAND. BOOST.</p>
+                    <div class="footer-contact">
+                        <a href="mailto:info@neksusteam.com" data-magnetic>
+                            <i class="fas fa-envelope"></i> info@neksusteam.com
+                        </a>
+                        <a href="tel:+96179376261" data-magnetic>
+                            <i class="fas fa-phone"></i> +961 79 376 261
+                        </a>
+                        <span>
+                            <i class="fas fa-location-dot"></i> Lebanon — working with clients worldwide
+                        </span>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/neksusteam" target="_blank" data-magnetic>
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://wa.me/96179376261" target="_blank" class="social-link" data-magnetic>
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <a href="development.html">Development</a>
+                        <a href="marketing.html">Marketing</a>
+                        <a href="design.html">Design</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="index.html#about">About</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="index.html#contact">Contact</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="blogs.html">Blog</a>
+                        <a href="careers.html">Careers</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <button type="button" data-modal-open="privacyModal">Privacy Policy</button>
+                    <button type="button" data-modal-open="termsModal">Terms & Conditions</button>
+                </div>
+                <p>&copy; 2026 NeksusTeam. All rights reserved.</p>
+                <p>Crafted with 🤍 for digital excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Privacy Policy Modal -->
+    <div class="legal-modal-overlay" id="privacyModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="privacyModalTitle">Privacy Policy</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Information We Collect</h3>
+                <p>When you contact us through our website, we may collect your name, email address, phone number, and any details you share about your project. We do not collect payment information through this site.</p>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information you provide to respond to inquiries, prepare proposals, and deliver the services you request. We do not sell or rent your personal information to third parties.</p>
+
+                <h3>3. Cookies</h3>
+                <p>Our website may use basic cookies to understand how visitors use the site and to improve performance. You can disable cookies through your browser settings at any time.</p>
+
+                <h3>4. Third-Party Services</h3>
+                <p>We may use third-party tools (such as analytics or hosting providers) to operate our website. These providers only access information necessary to perform their services.</p>
+
+                <h3>5. Data Retention</h3>
+                <p>We retain personal information only as long as necessary to fulfill the purpose it was collected for, or as required by law.</p>
+
+                <h3>6. Your Rights</h3>
+                <ul>
+                    <li>Request access to the personal data we hold about you</li>
+                    <li>Request correction or deletion of your data</li>
+                    <li>Withdraw consent for future communication at any time</li>
+                </ul>
+
+                <h3>7. Contact Us</h3>
+                <p>For any questions about this Privacy Policy or your data, reach out to us at <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="legal-modal-overlay" id="termsModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="termsModalTitle">Terms & Conditions</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Overview</h3>
+                <p>These Terms & Conditions govern your use of the NeksusTeam website and any services you engage us for. By contacting us or engaging our services, you agree to these terms.</p>
+
+                <h3>2. Services</h3>
+                <p>NeksusTeam provides web development, marketing, and design services. Scope, deliverables, and pricing for any project are agreed upon separately in a proposal or contract before work begins.</p>
+
+                <h3>3. Payment Terms</h3>
+                <p>Payment schedules are outlined per project in your proposal. Unless otherwise agreed, work will not begin or be delivered without an agreed deposit or payment plan.</p>
+
+                <h3>4. Intellectual Property</h3>
+                <p>Upon full payment, ownership of final deliverables transfers to the client, unless otherwise stated in the project agreement. NeksusTeam retains the right to showcase completed work in its portfolio unless the client requests otherwise in writing.</p>
+
+                <h3>5. Revisions</h3>
+                <p>The number of included revisions will be defined per project. Additional revisions beyond the agreed scope may incur extra costs.</p>
+
+                <h3>6. Limitation of Liability</h3>
+                <p>NeksusTeam is not liable for indirect, incidental, or consequential damages arising from the use of delivered work, to the fullest extent permitted by law.</p>
+
+                <h3>7. Governing Law</h3>
+                <p>These terms are governed by the laws of Lebanon, without regard to conflict of law principles.</p>
+
+                <h3>8. Changes to These Terms</h3>
+                <p>We may update these Terms & Conditions from time to time. Continued use of our services after changes constitutes acceptance of the updated terms.</p>
+
+                <h3>9. Contact Us</h3>
+                <p>Questions about these terms can be sent to <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs | NeksusTeam</title>
+  <meta name="description" content="Insights, tips and news from NeksusTeam — your digital agency in Lebanon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    /* ── Blogs Page Specific ── */
+    .blogs-hero {
+      padding: 140px 0 80px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(152,62,151,0.18) 0%, transparent 70%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .blogs-hero .label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding: 4px 14px;
+      border: 1px solid rgba(152,62,151,0.4);
+      border-radius: var(--radius-full);
+    }
+    .blogs-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .blogs-hero p {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      padding: 2rem 0 0.5rem;
+      position: sticky;
+      top: 70px;
+      background: rgba(10,10,11,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 100;
+    }
+    .filter-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+    }
+    .filter-pill {
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      font-family: var(--font-primary);
+    }
+    .filter-pill:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .filter-pill.active {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: #fff;
+    }
+    .filter-count {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-left: 4px;
+    }
+
+    /* ── Blog Grid ── */
+    .blogs-section {
+      padding: 3rem 0 6rem;
+    }
+    .blogs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 640px) {
+      .blogs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .blogs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ── Blog Card ── */
+    .blog-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+    .blog-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(152,62,151,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .blog-card:hover::before {
+      transform: scaleX(1);
+    }
+    .blog-card.hidden {
+      display: none;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .card-image.placeholder {
+      height: 200px;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .card-category {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
+    }
+    .card-date {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .read-more {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .blog-card:hover .read-more {
+      gap: 10px;
+    }
+
+    /* ── Empty State ── */
+    .blogs-empty {
+      text-align: center;
+      padding: 5rem 0;
+      color: rgba(255,255,255,0.4);
+      display: none;
+    }
+    .blogs-empty i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      color: rgba(152,62,151,0.4);
+    }
+    .blogs-empty.visible {
+      display: block;
+    }
+
+    /* ── Results count ── */
+    .results-line {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+    }
+    .results-line span {
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration:none;">
+                    <span class="logo-gradient">Neksus</span><span class="logo-text">Team</span>
+                </a>
+            </div>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#home" class="nav-link" data-magnetic>Home</a>
+                <a href="index.html#about" class="nav-link" data-magnetic>About</a>
+                <a href="index.html#services" class="nav-link" data-magnetic>Services</a>
+                <a href="index.html#process" class="nav-link" data-magnetic>Process</a>
+                <a href="index.html#projects" class="nav-link" data-magnetic>Projects</a>
+                <a href="index.html#testimonials" class="nav-link" data-magnetic>Testimonials</a>
+                <a href="index.html#faq" class="nav-link" data-magnetic>FAQ</a>
+                <a href="blogs.html" class="nav-btn" data-magnetic>Blogs</a>
+                <a href="index.html#contact" class="nav-link" data-magnetic>Contact</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="nav-progress" id="navProgress"></div>
+    </nav>
+
+  <!-- Hero -->
+  <section class="blogs-hero">
+    <div class="container">
+      <span class="label">Insights & Ideas</span>
+      <h1>The NeksusTeam <span style="background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Blog</span></h1>
+      <p>Practical insights on development, marketing, design, and the digital industry — straight from our team.</p>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-inner" id="filterBar">
+        <button class="filter-pill active" data-cat="all">All <span class="filter-count" id="countAll"></span></button>
+        <button class="filter-pill" data-cat="Development">Development <span class="filter-count" id="countDevelopment"></span></button>
+        <button class="filter-pill" data-cat="Marketing">Marketing <span class="filter-count" id="countMarketing"></span></button>
+        <button class="filter-pill" data-cat="Design">Design <span class="filter-count" id="countDesign"></span></button>
+        <button class="filter-pill" data-cat="News">News <span class="filter-count" id="countNews"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blogs Grid -->
+  <section class="blogs-section">
+    <div class="container">
+      <p class="results-line" id="resultsLine"></p>
+      <div class="blogs-grid" id="blogsGrid"></div>
+      <div class="blogs-empty" id="blogsEmpty">
+        <i class="far fa-newspaper"></i>
+        <p>No posts found in this category yet.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="gradient-text">Neksus</span>Team</h3>
+                    <p>BUILD. BRAND. BOOST.</p>
+                    <div class="footer-contact">
+                        <a href="mailto:info@neksusteam.com" data-magnetic>
+                            <i class="fas fa-envelope"></i> info@neksusteam.com
+                        </a>
+                        <a href="tel:+96179376261" data-magnetic>
+                            <i class="fas fa-phone"></i> +961 79 376 261
+                        </a>
+                        <span>
+                            <i class="fas fa-location-dot"></i> Lebanon — working with clients worldwide
+                        </span>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/neksusteam.lb" target="_blank" data-magnetic>
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/neksusteam" target="_blank" data-magnetic>
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://wa.me/96179376261" target="_blank" class="social-link" data-magnetic>
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <a href="development.html">Development</a>
+                        <a href="marketing.html">Marketing</a>
+                        <a href="design.html">Design</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="index.html#about">About</a>
+                        <a href="index.html#projects">Projects</a>
+                        <a href="index.html#contact">Contact</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="blogs.html">Blog</a>
+                        <a href="careers.html">Careers</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <button type="button" data-modal-open="privacyModal">Privacy Policy</button>
+                    <button type="button" data-modal-open="termsModal">Terms & Conditions</button>
+                </div>
+                <p>&copy; 2026 NeksusTeam. All rights reserved.</p>
+                <p>Crafted with 🤍 for digital excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Privacy Policy Modal -->
+    <div class="legal-modal-overlay" id="privacyModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="privacyModalTitle">Privacy Policy</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Information We Collect</h3>
+                <p>When you contact us through our website, we may collect your name, email address, phone number, and any details you share about your project. We do not collect payment information through this site.</p>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information you provide to respond to inquiries, prepare proposals, and deliver the services you request. We do not sell or rent your personal information to third parties.</p>
+
+                <h3>3. Cookies</h3>
+                <p>Our website may use basic cookies to understand how visitors use the site and to improve performance. You can disable cookies through your browser settings at any time.</p>
+
+                <h3>4. Third-Party Services</h3>
+                <p>We may use third-party tools (such as analytics or hosting providers) to operate our website. These providers only access information necessary to perform their services.</p>
+
+                <h3>5. Data Retention</h3>
+                <p>We retain personal information only as long as necessary to fulfill the purpose it was collected for, or as required by law.</p>
+
+                <h3>6. Your Rights</h3>
+                <ul>
+                    <li>Request access to the personal data we hold about you</li>
+                    <li>Request correction or deletion of your data</li>
+                    <li>Withdraw consent for future communication at any time</li>
+                </ul>
+
+                <h3>7. Contact Us</h3>
+                <p>For any questions about this Privacy Policy or your data, reach out to us at <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="legal-modal-overlay" id="termsModal">
+        <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+            <div class="legal-modal-header">
+                <h2 id="termsModalTitle">Terms & Conditions</h2>
+                <button class="legal-modal-close" data-modal-close aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="legal-modal-body">
+                <p class="legal-updated">Last updated: July 2026</p>
+
+                <h3>1. Overview</h3>
+                <p>These Terms & Conditions govern your use of the NeksusTeam website and any services you engage us for. By contacting us or engaging our services, you agree to these terms.</p>
+
+                <h3>2. Services</h3>
+                <p>NeksusTeam provides web development, marketing, and design services. Scope, deliverables, and pricing for any project are agreed upon separately in a proposal or contract before work begins.</p>
+
+                <h3>3. Payment Terms</h3>
+                <p>Payment schedules are outlined per project in your proposal. Unless otherwise agreed, work will not begin or be delivered without an agreed deposit or payment plan.</p>
+
+                <h3>4. Intellectual Property</h3>
+                <p>Upon full payment, ownership of final deliverables transfers to the client, unless otherwise stated in the project agreement. NeksusTeam retains the right to showcase completed work in its portfolio unless the client requests otherwise in writing.</p>
+
+                <h3>5. Revisions</h3>
+                <p>The number of included revisions will be defined per project. Additional revisions beyond the agreed scope may incur extra costs.</p>
+
+                <h3>6. Limitation of Liability</h3>
+                <p>NeksusTeam is not liable for indirect, incidental, or consequential damages arising from the use of delivered work, to the fullest extent permitted by law.</p>
+
+                <h3>7. Governing Law</h3>
+                <p>These terms are governed by the laws of Lebanon, without regard to conflict of law principles.</p>
+
+                <h3>8. Changes to These Terms</h3>
+                <p>We may update these Terms & Conditions from time to time. Continued use of our services after changes constitutes acceptance of the updated terms.</p>
+
+                <h3>9. Contact Us</h3>
+                <p>Questions about these terms can be sent to <a href="mailto:info@neksusteam.com" style="color: var(--primary-light);">info@neksusteam.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+    import { getFirestore, collection, doc, getDocs, orderBy, query, setDoc }
+      from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBP2PEZw4GzRCW_M5tkpzAxYlLElD3OZcs",
+      authDomain: "neksus-bf562.firebaseapp.com",
+      projectId: "neksus-bf562",
+      storageBucket: "neksus-bf562.firebasestorage.app",
+      messagingSenderId: "709637132392",
+      appId: "1:709637132392:web:da1052074262b4f308abdd"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+    const COL = 'blogs';
+
+    function getCategoryColor(cat) {
+      return {'Development':'#3b82f6','Marketing':'#10b981','Design':'#f59e0b','News':'#983e97'}[cat] || '#983e97';
+    }
+    function getCategoryStyle(cat) {
+      const c = getCategoryColor(cat);
+      return `background:${c}22;color:${c};border:1px solid ${c}44`;
+    }
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    }
+
+    const CATS = ['all','Development','Marketing','Design','News'];
+    let activeFilter = 'all';
+    let allBlogs = [];
+
+    // Seed demo data if empty
+    async function seedIfEmpty() {
+      const snap = await getDocs(collection(db, COL));
+      if (!snap.empty) return;
+      const demos = [
+        { id:'demo_1', category:'Development', title:'How to Build a High-Performance Website in 2025', image:'', summary:'Modern web performance is more than page speed. We break down the pillars of a truly fast, scalable website.', sections:[], createdAt:new Date(Date.now()-7*86400000).toISOString(), updatedAt:new Date(Date.now()-7*86400000).toISOString() },
+        { id:'demo_2', category:'Marketing', title:'The Anatomy of a Scroll-Stopping Social Ad', image:'', summary:'We dissect what makes creatives stop thumbs and drive clicks in a saturated feed.', sections:[], createdAt:new Date(Date.now()-3*86400000).toISOString(), updatedAt:new Date(Date.now()-3*86400000).toISOString() },
+        { id:'demo_3', category:'Design', title:"Dark Mode Done Right: A Designer's Checklist", image:'', summary:'A practical checklist to ensure your dark UI is beautiful, accessible, and consistent.', sections:[], createdAt:new Date(Date.now()-86400000).toISOString(), updatedAt:new Date(Date.now()-86400000).toISOString() },
+        { id:'demo_4', category:'News', title:'NeksusTeam Expands Service Offering for 2025', image:'', summary:'AI-powered marketing automation and expanded mobile development are now available.', sections:[], createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() }
+      ];
+      await Promise.all(demos.map(d => setDoc(doc(db, COL, d.id), d)));
+    }
+
+    function renderCard(blog) {
+      const hasImage = blog.image && blog.image.length > 10;
+      const imageHtml = hasImage
+        ? `<div class="card-image"><img src="${blog.image}" alt="${blog.title}" loading="lazy"></div>`
+        : `<div class="card-image placeholder"><i class="far fa-image"></i></div>`;
+      return `
+        <a class="blog-card" href="blog-post.html?id=${blog.id}" data-cat="${blog.category}">
+          ${imageHtml}
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category" style="${getCategoryStyle(blog.category)}">${blog.category}</span>
+              <span class="card-date">${formatDate(blog.createdAt)}</span>
+            </div>
+            <h2 class="card-title">${blog.title || 'Untitled'}</h2>
+            <p class="card-summary">${blog.summary || ''}</p>
+          </div>
+          <div class="card-footer">
+            <span class="read-more">Read Post <i class="fas fa-arrow-right" style="font-size:0.75rem"></i></span>
+          </div>
+        </a>`;
+    }
+
+    function updateCounts(blogs) {
+      document.getElementById('countAll').textContent = blogs.length;
+      CATS.slice(1).forEach(c => {
+        const el = document.getElementById('count' + c);
+        if (el) el.textContent = blogs.filter(b => b.category === c).length;
+      });
+    }
+
+    function render() {
+      const filtered = activeFilter === 'all' ? allBlogs : allBlogs.filter(b => b.category === activeFilter);
+      updateCounts(allBlogs);
+
+      const grid    = document.getElementById('blogsGrid');
+      const empty   = document.getElementById('blogsEmpty');
+      const results = document.getElementById('resultsLine');
+
+      grid.innerHTML = filtered.map(renderCard).join('');
+
+      if (filtered.length === 0) {
+        empty.classList.add('visible');
+        results.textContent = '';
+      } else {
+        empty.classList.remove('visible');
+        const label = activeFilter === 'all' ? 'all categories' : activeFilter;
+        results.innerHTML = `Showing <span>${filtered.length}</span> post${filtered.length !== 1 ? 's' : ''} in <span>${label}</span>`;
+      }
+    }
+
+    // Filter pills
+    document.getElementById('filterBar').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.cat;
+      render();
+    });
+
+    // Nav scroll effect
+    const navEl = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      navEl.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Mobile nav
+    const navToggle = document.getElementById('navToggle');
+    const navMenu   = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        navToggle.classList.remove('active');
+      });
+    });
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 400));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Legal modals
+    (function initLegalModals() {
+      const openTriggers = document.querySelectorAll('[data-modal-open]');
+      const overlays = document.querySelectorAll('.legal-modal-overlay');
+      function openModal(id) {
+        const overlay = document.getElementById(id);
+        if (!overlay) return;
+        overlay.classList.add('active');
+        document.body.classList.add('modal-open');
+      }
+      function closeModal(overlay) {
+        overlay.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+      openTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(trigger.getAttribute('data-modal-open'));
+        });
+      });
+      overlays.forEach(overlay => {
+        overlay.querySelectorAll('[data-modal-close]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(overlay));
+        });
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeModal(overlay);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overlays.forEach(overlay => {
+            if (overlay.classList.contains('active')) closeModal(overlay);
+          });
+        }
+      });
+    })();
+
+    // Show loading skeleton
+    document.getElementById('blogsGrid').innerHTML = `
+      ${[1,2,3].map(()=>`<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;height:340px;animation:pulse-opacity 1.5s ease-in-out infinite"></div>`).join('')}`;
+
+    // Init
+    await seedIfEmpty();
+    const q    = query(collection(db, COL), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    allBlogs   = snap.docs.map(d => d.data());
+    render();
+  </script>
+</body>
+</html>
