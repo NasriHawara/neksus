@@ -1,38 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-<url>
-  <loc>https://neksusteam.com/</loc>
-  <lastmod>2026-08-11</lastmod>
-  <priority>1.0</priority>
-</url>
-
-<url>
-  <loc>https://neksusteam.com/projects.html</loc>
-  <lastmod>2026-08-11</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://neksusteam.com/development.html</loc>
-  <lastmod>2026-08-11</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://neksusteam.com/design.html</loc>
-  <lastmod>2026-08-11</lastmod>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://neksusteam.com/marketing.html</loc>
-  <lastmod>2026-08-11</lastmod>
-  <priority>0.8</priority>
-</url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://neksusteam.com/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/development.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/design.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/marketing.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/projects.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/careers.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://neksusteam.com/blogs.html</loc><lastmod>2026-12-01</lastmod></url>
+  <!-- Add each published blog post here, e.g.:
+  <url><loc>https://neksusteam.com/blog-post.html?id=YOUR_POST_ID</loc><lastmod>2026-12-01</lastmod></url>
+  -->
 </urlset>
